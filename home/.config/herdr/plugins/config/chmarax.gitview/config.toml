@@ -1,0 +1,2 @@
+# herdr-gitview settings (all keys optional; defaults in the plugin's assets/example-config.toml)
+editor = ["nvim"]
