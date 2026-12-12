@@ -140,6 +140,9 @@ link() { # repo-relative-src  target
 link home/.zshrc            "$HOME/.zshrc"
 link home/.config/nvim      "$HOME/.config/nvim"
 link home/.config/glow/glow.yml "$HOME/.config/glow/glow.yml"
+# lazygit reads ~/Library/Application Support/lazygit on macOS: ask it where
+LAZYGIT_DIR="$( (have lazygit && lazygit --print-config-dir) 2>/dev/null || echo "$HOME/.config/lazygit")"
+link home/.config/lazygit/config.yml "$LAZYGIT_DIR/config.yml"
 if [ $TERMUX = 1 ]; then
   link termux/.termux/termux.properties "$HOME/.termux/termux.properties"
   have termux-reload-settings && termux-reload-settings || true

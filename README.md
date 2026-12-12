@@ -28,6 +28,7 @@ home/.config/nvim/                -> ~/.config/nvim   (LazyVim, no icons, catppu
 home/.config/herdr/config.toml    -> ~/.config/herdr/config.toml
 home/.config/herdr/plugins/config/chmarax.gitview/config.toml
 home/.config/glow/glow.yml        -> ~/.config/glow/glow.yml
+home/.config/lazygit/config.yml   -> ~/.config/lazygit/config.yml   (catppuccin frappe)
 termux/.termux/termux.properties  -> ~/.termux/termux.properties   (Termux only)
 ```
 
