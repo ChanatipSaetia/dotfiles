@@ -62,3 +62,28 @@ command = "glow -s dark"
 width = "95%"
 height = "95%"
 description = "glow: browse/read markdown files"
+
+# ---- Theme: Catppuccin Frappé (custom overrides on catppuccin base) ----
+[theme]
+name = "catppuccin"
+
+[theme.custom]
+panel_bg = "#303446"
+sidebar_bg = "#292c3c"
+active_row_bg = "#414559"
+selection_bg = "#51576d"
+surface0 = "#414559"
+surface1 = "#51576d"
+surface_dim = "#232634"
+overlay0 = "#737994"
+overlay1 = "#838ba7"
+text = "#c6d0f5"
+subtext0 = "#a5adce"
+accent = "#ca9ee6"
+mauve = "#ca9ee6"
+blue = "#8caaee"
+teal = "#81c8be"
+green = "#a6d189"
+yellow = "#e5c890"
+peach = "#ef9f76"
+red = "#e78284"

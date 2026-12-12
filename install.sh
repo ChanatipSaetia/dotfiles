@@ -162,9 +162,8 @@ fi
 
 # ---------------------------------------------------------------- 6. nvim plugins
 if have nvim; then
-  log "nvim: installing plugins (pinned by nvim-pack-lock.json)"
-  nvim --headless -c 'qa' >/dev/null 2>&1 || warn "nvim first start reported an error; open nvim to see it"
-  [ $TERMUX = 0 ] && { nvim --headless -c 'CodeDiff install' -c 'sleep 15' -c 'qa' >/dev/null 2>&1 || true; }
+  log "nvim: installing LazyVim plugins (pinned by lazy-lock.json)"
+  nvim --headless '+Lazy! restore' +qa >/dev/null 2>&1 || warn "nvim first start reported an error; open nvim to see it"
 fi
 
 # ---------------------------------------------------------------- done

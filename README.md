@@ -24,7 +24,7 @@ Machine-specific shell settings go in `~/.zshrc.local` (not in the repo).
 
 ```
 home/.zshrc                       -> ~/.zshrc
-home/.config/nvim/                -> ~/.config/nvim   (init.lua + nvim-pack-lock.json)
+home/.config/nvim/                -> ~/.config/nvim   (LazyVim, no icons, catppuccin frappe)
 home/.config/herdr/config.toml    -> ~/.config/herdr/config.toml
 home/.config/herdr/plugins/config/chmarax.gitview/config.toml
 home/.config/glow/glow.yml        -> ~/.config/glow/glow.yml
@@ -49,16 +49,17 @@ termux/.termux/termux.properties  -> ~/.termux/termux.properties   (Termux only)
 
 ### nvim (leader `Space`)
 
+Stock [LazyVim](https://www.lazyvim.org/keymaps) keys (`Space` then wait for the menu), with plain text instead of Nerd Font icons. Extras:
+
 | Key | Does |
 |---|---|
-| `Space e` / `Space E` | Folder tree / reveal current file |
-| `Space d` / `Space D` / `Space l` | Diff: uncommitted / branch vs main / history |
-| `]h` `[h`, `Space hs/hr/hp` | Hunks: next/prev, stage/reset/preview |
-| `Space ff/fg/fb` | Find file / grep / buffers |
+| `jk` (quickly) | Leave insert mode, like Esc |
+| `Space go` | Inline diff of git changes in the whole file |
+| `Space gd` / `Space gs` | Jump to changed hunks / changed files |
+| `]h` / `[h` | Next / previous change |
 | `Space ac` / `al` / `as` / `aS` / `ai` | herdr agents: comment / list / paste / submit / insert reference |
-| `Space m` | Markdown preview (glow) |
-
-Touch: tap moves the cursor, swipe scrolls, double-tap opens in the tree and the diff file list.
+| `Space cp` / `Space um` | Markdown preview in browser / toggle in-buffer render |
+| `Ctrl-a` / `Ctrl-x` / `Ctrl-.` | opencode: ask / action / toggle |
 
 ### zsh
 
@@ -71,5 +72,5 @@ Touch: tap moves the cursor, swipe scrolls, double-tap opens in the tree and the
 
 ## Updating
 
-- nvim plugins: `:lua vim.pack.update()` in nvim, then commit `nvim-pack-lock.json`
+- nvim plugins: `:Lazy update` in nvim, then commit `lazy-lock.json`
 - Tool versions: edit the pinned versions at the top of `install.sh`
