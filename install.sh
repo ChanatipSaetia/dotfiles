@@ -180,3 +180,6 @@ log "done."
 [ "$(basename "${SHELL:-}")" = zsh ] || warn "your login shell is ${SHELL:-unknown}; switch with:  chsh -s \"\$(command -v zsh)\""
 [ -f "$HOME/.zshrc.local" ] || echo "   Put machine-specific shell settings in ~/.zshrc.local"
 echo "   Open a new shell (or: exec zsh) to load everything."
+if [ $TERMUX = 1 ]; then
+  echo "   herdr was skipped: it does not support Android. Use it on your PC over SSH:  ssh -t user@pc herdr"
+fi
