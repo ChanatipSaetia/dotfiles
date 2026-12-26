@@ -29,12 +29,17 @@ OS="$(uname -s)"; ARCH="$(uname -m)"
 TERMUX=0; [ -n "${TERMUX_VERSION:-}" ] || [ -d /data/data/com.termux ] && TERMUX=1
 case "$ARCH" in x86_64|amd64) ARCH=x86_64 ;; aarch64|arm64) ARCH=arm64 ;; *) warn "untested arch $ARCH" ;; esac
 
-pkg_install() { # install system packages if missing
-  local missing=()
+pkg_install() { # commands to check for -> installs the packages that provide missing ones
+  local missing=() pkgs=() p
   for p in "$@"; do have "$p" || missing+=("$p"); done
   [ ${#missing[@]} -eq 0 ] && return
   # package names differ from command names in a few cases
-  local pkgs=("${missing[@]/rg/ripgrep}")
+  for p in "${missing[@]}"; do
+    case "$p" in
+      rg) pkgs+=(ripgrep) ;; nvim) pkgs+=(neovim) ;; ssh) pkgs+=(openssh) ;;
+      *) pkgs+=("$p") ;;
+    esac
+  done
   log "installing packages: ${pkgs[*]}"
   if [ $TERMUX = 1 ]; then pkg install -y "${pkgs[@]}"
   elif [ "$OS" = Darwin ]; then brew install "${pkgs[@]}"
@@ -65,7 +70,7 @@ version_ge() { [ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -1)" = "$2" ]; 
 # ---------------------------------------------------------------- 1. base packages + zsh
 log "base packages"
 if [ $TERMUX = 1 ]; then
-  pkg_install git curl zsh fzf rg openssh mosh neovim
+  pkg_install git curl zsh fzf rg ssh mosh nvim
 else
   pkg_install git curl zsh fzf rg
 fi
